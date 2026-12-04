@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GeoTag" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorPrimaryContainer">#B2DFDB</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryContainer">#FFE0B2</item>
+    </style>
+</resources>

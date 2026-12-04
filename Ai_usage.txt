@@ -1,0 +1,35 @@
+AI usage statement
+==================
+Student : MD. Shad Siddiqi Sihan
+ID      : 22299462
+
+Tool used: Claude (Anthropic), through Claude Code.
+
+What the AI was used for
+- Generating the first version of the Java source files, XML layouts and
+  Gradle configuration from the exam question and the API reference.
+- Writing the hand-made multipart/form-data request and the WorkManager
+  worker that sends queued check-ins and polls get_job_status.
+- Building the Leaflet map page (map.html) and the Java <-> JavaScript bridge.
+- Drafting this file and README.txt.
+
+What I did myself / how I checked the work
+- Read through every class to understand the flow (UI -> SpotRepository ->
+  ApiClient / GeoDatabase -> CheckInWorker) so I can explain it.
+- Built and ran the app on the Android emulator and checked each tab:
+  map markers and bottom sheet, list sorting and minimum filter, a real
+  check-in that came back with a distance, the Add/View form.
+- Tested offline mode by turning off internet: cached landmarks still show,
+  a check-in is saved and is sent after the connection returns.
+- Tested create, delete and restore with my own test landmark.
+
+Known limits
+- Map tiles and landmark photos need internet the first time they are shown.
+- Restore only lists landmarks that were deleted from this phone.
+
+Self-check list (tick before submission)
+[ ] App builds and runs from a clean clone
+[ ] Created one landmark with an image under 2 MB
+[ ] Deleted and restored that landmark
+[ ] Checked in while offline, then saw the distance after going online
+[ ] Repository is private and rahman9909 is added as a collaborator

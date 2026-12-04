@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GeoTag Explorer</string>
+
+    <string name="tab_map">Map</string>
+    <string name="tab_list">Landmarks</string>
+    <string name="tab_history">Activity</string>
+    <string name="tab_add">Add/View</string>
+
+    <string name="title_map">Landmark map</string>
+    <string name="title_list">Landmarks</string>
+    <string name="title_history">My check-ins</string>
+    <string name="title_add">Add or manage</string>
+
+    <string name="problem_title">Something went wrong</string>
+    <string name="need_location">Location access is needed to check in. Please allow it when asked.</string>
+    <string name="getting_gps">Getting your GPS position…</string>
+    <string name="no_gps_fix">Could not get a GPS position. Turn on location and try again.</string>
+    <string name="checked_in">Checked in at %1$s. The distance will appear in Activity.</string>
+    <string name="check_in">Check in</string>
+    <string name="check_in_here">Check in here</string>
+    <string name="recenter">Back to Bangladesh</string>
+
+    <string name="score_value">Score %1$s</string>
+    <string name="visit_count">%1$d check-ins</string>
+    <string name="offline_banner">Offline – showing the landmarks saved on this phone. Pull down to try again.</string>
+    <string name="sort_high">Highest score</string>
+    <string name="sort_low">Lowest score</string>
+    <string name="sort_name">Name A–Z</string>
+    <string name="min_score_label">Minimum score (leave empty to show all)</string>
+    <string name="list_empty">No landmarks to show. Pull down to refresh or lower the minimum score.</string>
+
+    <string name="history_empty">No check-ins yet. Open a landmark on the Map or in Landmarks and tap Check in.</string>
+    <string name="state_new">Saved offline – will send when online</string>
+    <string name="state_awaiting">Sent – waiting for the server</string>
+    <string name="state_done">Done</string>
+    <string name="state_distance">Distance: %1$s</string>
+    <string name="state_rejected">Failed: %1$s</string>
+
+    <string name="new_landmark">New landmark</string>
+    <string name="hint_title">Title</string>
+    <string name="hint_lat">Latitude</string>
+    <string name="hint_lon">Longitude</string>
+    <string name="refresh_gps">Refresh GPS</string>
+    <string name="locating">Locating…</string>
+    <string name="choose_image">Choose image</string>
+    <string name="no_image">No image chosen (optional, max 2 MB)</string>
+    <string name="image_chosen">Image chosen</string>
+    <string name="image_size">Image chosen (%1$d KB)</string>
+    <string name="image_too_big">That image is larger than 2 MB. Please choose a smaller one.</string>
+    <string name="image_unreadable">Could not read the chosen image.</string>
+    <string name="allow_location_hint">Allow location access to fill in the coordinates automatically.</string>
+    <string name="upload">Upload landmark</string>
+    <string name="uploaded">Landmark uploaded</string>
+    <string name="error_title">Enter a title</string>
+    <string name="error_lat">Enter a latitude between -90 and 90</string>
+    <string name="error_lon">Enter a longitude between -180 and 180</string>
+
+    <string name="on_server">Landmarks on the server</string>
+    <string name="deleted_here">Deleted from this phone</string>
+    <string name="nothing_deleted">Nothing deleted yet.</string>
+    <string name="delete">Delete</string>
+    <string name="restore">Restore</string>
+    <string name="delete_title">Delete \"%1$s\"?</string>
+    <string name="delete_message">It is hidden from the list (soft delete). You can bring it back from \"Deleted from this phone\".</string>
+    <string name="deleted">%1$s deleted</string>
+    <string name="restored">%1$s restored</string>
+    <string name="deleted_on">Deleted %1$s</string>
+</resources>

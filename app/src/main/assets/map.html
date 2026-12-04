@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body, #map { height: 100%; margin: 0; }
+  .legend { background: #fff; padding: 6px 10px; border-radius: 8px; font: 12px sans-serif;
+            box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .bar { display: inline-block; width: 90px; height: 10px; margin: 0 6px; vertical-align: middle;
+         border-radius: 5px; background: linear-gradient(90deg, #2c7bb6, #ffffbf, #d7191c); }
+  #fail { display: none; padding: 24px; font: 15px sans-serif; color: #444; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="fail">The map needs an internet connection to load. Your saved landmarks are still in the Landmarks tab.</div>
+<script>
+  // Bangladesh centre
+  var HOME = [23.685, 90.3563], HOME_ZOOM = 7;
+  var map = null, pins = null;
+
+  // 0..1 -> blue (low score) .. yellow .. red (high score)
+  function heat(t) {
+    var stops = [[44, 123, 182], [255, 255, 191], [215, 25, 28]];
+    var x = Math.max(0, Math.min(1, t)) * 2, i = Math.min(1, Math.floor(x)), f = x - i;
+    var a = stops[i], b = stops[i + 1];
+    return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * f); }).join(',') + ')';
+  }
+
+  function init() {
+    if (typeof L === 'undefined') {
+      document.getElementById('map').style.display = 'none';
+      document.getElementById('fail').style.display = 'block';
+      return;
+    }
+    map = L.map('map', { zoomControl: true }).setView(HOME, HOME_ZOOM);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri'
+    }).addTo(map);
+    pins = L.layerGroup().addTo(map);
+    var legend = L.control({ position: 'bottomleft' });
+    legend.onAdd = function () {
+      var d = L.DomUtil.create('div', 'legend');
+      d.innerHTML = 'Score: low<span class="bar"></span>high';
+      return d;
+    };
+    legend.addTo(map);
+  }
+
+  // Called from Java with [{id, lat, lon, score}, ...]
+  function showSpots(list) {
+    if (!map) return;
+    pins.clearLayers();
+    // Colour by rank, not raw value: scores span roughly -1,000,000 .. +40.
+    list.forEach(function (s) {
+      var below = list.filter(function (o) { return o.score < s.score; }).length;
+      var t = list.length > 1 ? below / (list.length - 1) : 0.5;
+      L.circleMarker([s.lat, s.lon], { radius: 11, color: '#333', weight: 1, fillColor: heat(t), fillOpacity: 0.9 })
+        .on('click', function () { GeoTagBridge.openSpot(s.id); })
+        .addTo(pins);
+    });
+  }
+
+  function recenter() { if (map) map.setView(HOME, HOME_ZOOM); }
+
+  init();
+</script>
+</body>
+</html>
